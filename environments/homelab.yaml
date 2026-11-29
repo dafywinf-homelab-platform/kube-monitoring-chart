@@ -1,24 +1,34 @@
+# Hostnames. The *.home.dafydd-winfield.uk name comes first: Grafana takes its domain (login redirects) and
+# Prometheus/Alertmanager their external URL from the first host. The sslip.io names keep working alongside.
+# TLS: no secretName, so Traefik serves its default certificate, the Let's Encrypt wildcard for *.home
+# (homelab-gitops, apps/platform/ingress/cert-manager-config).
 kube-monitoring-stack:
   grafana:
     ingress:
       hosts:
+        - grafana.home.dafydd-winfield.uk
         - grafana.192-168-86-10.sslip.io
       tls:
         - hosts:
+            - grafana.home.dafydd-winfield.uk
             - grafana.192-168-86-10.sslip.io
 
   prometheus:
     ingress:
       hosts:
+        - prometheus.home.dafydd-winfield.uk
         - prometheus.192-168-86-10.sslip.io
       tls:
         - hosts:
+            - prometheus.home.dafydd-winfield.uk
             - prometheus.192-168-86-10.sslip.io
 
   alertmanager:
     ingress:
       hosts:
+        - alertmanager.home.dafydd-winfield.uk
         - alertmanager.192-168-86-10.sslip.io
       tls:
         - hosts:
+            - alertmanager.home.dafydd-winfield.uk
             - alertmanager.192-168-86-10.sslip.io
